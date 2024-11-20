@@ -33,69 +33,65 @@ size: 36
   - `medium_locked` set the display in locked medium vault status
   - `medium_unlocked` set the display in unlocked medium vault status
   - About item composition, you can check ItemComposition side.
-  - `large_vault_set 'is used to set the connection between slot and the corresponding ID of a large vault, such as' 3:1', which is the third slot in the menu to set the large-vault[1]
-  - `medium_vault_set 'is used to set the connection between slot and the corresponding ID of a medium vault, such as' 3:1', which is the third slot in the menu to set the medium-vault[1]
+  - `large_vault_set` is used to set the connection between slot and the corresponding ID of a large vault, such as' 3:1', which is the third slot in the menu to set the large-vault[1]
+  - `medium_vault_set` is used to set the connection between slot and the corresponding ID of a medium vault, such as' 3:1', which is the third slot in the menu to set the medium-vault[1]
   - Slot settings must not conflict! Please carefully pay attention to the slot positions set.
 
 ```
 vault_items:
-  //大型仓库未解锁时的展示 (头标large_locked不可修改)
+
   large_locked:
-    //使用自定义头颅时 material需要修改为PLAYER_HEAD
-    //PLAYER_HEAD仅用于1.13版本以上
-    //1.12版本时 需要改成SKULL_ITEM
+    //If use CustomHead material:PLAYER_HEAD
+    //PLAYER_HEAD only for 1.13+
+    //1.12, is SKULL_ITEM
     material: PLAYER_HEAD
-    //1.13版本以上 无需添加item-subid
-    //1.12版本使用自定义头颅 必须加上以下item-subid
+    //1.12 need to add item-subid
     item-subid: 3
-    //自定义头颅的64位编码
     head-textures: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6.....
     amount: 1
     enchant-glow: false
-    // %vault_num% 用于显示所绑定的仓库编号
-    display-name: '&6大型个人仓库 [ &a%vault_num% &6]'
+    // %vault_num% is using for display vault number
+    display-name: '&6Large vault [ &a%vault_num% &6]'
     lore:
       - '&e- &f可存储不同的物品和武器'
       - '&e- &f仓库大小: &a54 &f格'
       - ''
       - '&e- &c未解锁'
     custom-model-data: '0'
-  //大型仓库解锁时的展示 (头标large_unlocked不可修改)
+
   large_unlocked:
     material: WHITE_SHULKER_BOX
     amount: 1
     enchant-glow: false
-    display-name: '&6大型个人仓库 [ &a%vault_num% &6]'
+    display-name: '&6Large vault [ &a%vault_num% &6]'
     lore:
       - '&e- &f可存储不同的物品和武器'
       - '&e- &f仓库大小: &a54 &f格'
       - ''
       - '&e- &a点击打开'
-  //中型仓库未解锁时的展示 (头标medium_locked不可修改)
+
   medium_locked:
     material: ENDER_CHEST
     amount: 1
     enchant-glow: false
-    display-name: '&d中型个人仓库 [ &a%vault_num% &6]'
+    display-name: '&dMedium vault [ &a%vault_num% &6]'
     lore:
       - '&e- &f可存储不同的物品和武器'
       - '&e- &f仓库大小: &a27 &f格'
       - ''
       - '&e- &c未解锁'
-  //中型仓库解锁时的展示 (头标medium_unlocked不可修改)
+
   medium_unlocked:
     material: CHEST
     amount: 1
     enchant-glow: false
-    display-name: '&d中型个人仓库 [ &a%vault_num% &d]'
+    display-name: '&dMedium vault [ &a%vault_num% &d]'
     lore:
       - '&e- &f可存储不同的物品和武器'
       - '&e- &f仓库大小: &a27 &f格'
       - ''
       - '&e- &a点击打开'
-  //大型仓库槽位与仓库编号的关联
-  //槽位:仓库编号
-  large_vault_set: ##槽位 : 相应仓库 必须含有' '号覆盖 否则将会不生效
+  large_vault_set: ##slot : vault_num
     - '3:1'
     - '4:2'
     - '5:3'
@@ -106,9 +102,8 @@ vault_items:
     - '14:8'
     - '15:9'
     - '16:10'
-  //中型仓库槽位与仓库编号的关联
-  //槽位:仓库编号
-  medium_vault_set: ##槽位 : 相应仓库 必须含有' '号覆盖 否则将会不生效
+
+  medium_vault_set: ##slot : vault_num
     - '21:1'
     - '22:2'
     - '23:3'
@@ -123,91 +118,70 @@ vault_items:
 
 ---
 
-# 自定义物品显示组成
-  - 自定义物品设置在items: 的分项下
-  - 切勿设置在vault_items: 分项下！！
+# Custom item composition
+  - Customizable item is in `items` section
 
 
-
-### 物品材质
-  - 填入相应材质的英文ID (必须设置)
+### Item material
 ```
 material: PLAYER_HEAD
 ```
 
 
-### 物品数量
-  - 填入想要显示的物品数量
+### Item amount
 ```
 amount: 1
 ```
 
 
-### 设置槽位
-  - 设置物品显示的槽位 (必须设置)
-  - 若不设置槽位则无法显示
+### Item slot
 ```
 slot: 1
 ```
 
 
-### 物品显示名称
+### Item display-name
 ```
 display-name: '&fPlayerinv'
 ```
 
 
-### 物品显示Lore
+### Item lore
 ```
 lore:
-  - '&e- &f这是Lore'
+  - '&e- &fThis is Lore'
 ```
 
 
-### 头颅材质
-  - 仅用于当材质为 PLAYER_HEAD (1.13+) || SKULL_ITEM (1.12) 修改头颅显示皮肤
-  - 1.12版本需要添加item-subid: 3 以确保头颅为史蒂夫头颅
+### Head-textures
+  - Only work for PLAYER_HEAD (1.13+) || SKULL_ITEM (1.12)
+  - 1.12 need to set item-subid:3
 ```
 head-textures: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7In...'
 ```
 
 
-### 附魔光效
-  - 物品带上附魔的光效 突出物品
+### Enchant glow
 ```
 enchant-glow: true
 ```
 
 
-### 关闭菜单
-  - 添加该项并设置为true 可用于关闭菜单
+### Close menu
 ```
 close-menu: true
 ```
 
-### 执行命令 [PREMIUM]
-  - 添加 `command: ` 以执行命令
-  - 仅支持执行一条命令
-  - 前缀 `[console]` 以控制台执行
-  - 前缀 `[op]` 以OP执行
-  - 前缀 `[player]` 以玩家执行
-  - 无前缀默认以玩家身份执行命令
-  - 默认对 `%player%` 替换为 玩家名
-  - 指令会对 papi 的变量进行转换 可在指令上使用 papi 变量
-```
-command: [console] give %player% stone 1
-```
 
-
-### 打开插件的其他仓库菜单
-  - 需填入menu文件夹下其他的菜单的文件名 （不包含.yml）
+### Open other menu
+  - need to fill the menu file name （not include .yml）
 ```
 open-menu: vault_page_2
 ```
 
 ---
 
-# 原文件
+# Original file
 ```
 ######################################################
 ###
