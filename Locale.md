@@ -1,65 +1,35 @@
 # en-US.yml
 ---
 
-## Bundle item
-  - Set the bundle display name and lore
+## Voucher settings
+  - Set the voucher display
 ```
-Bundle:
-  Display:
-    Name: '&eBundle'
-    Lore:
-      - '&fStorge weapons/items Expansion backpack'
-      - '&6Shift+F to open manage menu'
+Voucher:
+  large:
+    display-name: '&bLarge Vault Voucher'
+    lore:
+      - '&e- &6Get a large vault'
+      - '&e- &6Right-click to use'
+    title: '&eCongratulation!!'
+    subtitle: '&aReceived &bNO.%large_vault_number% &aLarge Vault'
+  medium:
+    display-name: '&aMedium Vault Voucher'
+    lore:
+      - '&e- &6Get a medium vault'
+      - '&e- &6Right-click to use'
+    title: '&eCongratulation!!'
+    subtitle: '&aReceived &bNO.%medium_vault_number% &aMedium Vault'
 ```
 
 ---
 
-## GUI Settings
-  - `Bundle` and `UpgradeMenu`
-
-### Bundle
-  - Set the bundle inventory title
-  - Set the bundle barrier title
+## Vault title settings
+  - set the title when opening vault
 ```
-GUI:
-  Bundle:
-    Title: 'Bundle %bundle_id%'
-    Locked: '&cLocked'
-```
-
-### Upgrade menu
-```
-GUI:
-  Slotupgrade:
-    Title: 'Bundle Upgrade #%upgrade_page%'
-    Bundle:
-      Name: '&aUpgrade_Coin: &e%betterbundle_coin%'
-      Lore:
-        - '&fUse coin to upgrade level'
-        - '&fExpanded one slot per upgrade'
-    Locked:
-      Name: '&aLevel.&6%upgrade_level% &f[&cLocked&f]'
-      Lore:
-        - '&fYou are not arrived this level'
-        - '&6Precondition: &fArrived %pre_level% level'
-        - ''
-        - '&fRequired coin: &c%require_coin%'
-    Unlocked:
-      Name: '&aLevel.&6%upgrade_level% &f[&aUpgradable&f]'
-      Lore:
-        - '&fYou are premit to upgrade this level'
-        - '&aClick to upgrade'
-        - ''
-        - '&bRequired coin: &a%require_coin%'
-    Upgraded:
-      Name: '&aLevel.&6%upgrade_level% &f[&6Upgraded&f]'
-      Lore:
-        - '&fYou are already upgrade this level'
-        - '&fThis level of the slot is unlocked..'
-    Previous:
-      Name: '&cPrevious'
-    Next:
-      Name: '&aNext'
+Vault:
+  Large_title: 'Large vault #'
+  Medium_title: 'Medium vault #'
+  Share_title: 'Sharing vault'
 ```
 
 ---
