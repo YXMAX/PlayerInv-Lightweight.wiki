@@ -24,31 +24,39 @@ Debug-mode: false
 
 ---
 
-## Bundle settings
+## Voucher settings
 ```
-Bundle:
-  Head-textures: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZX...
-  Open_message: true
-  # Allow bundle (non self bundle) to be placed in bundle
-  AllowBundleIn: false
-  # Allow bundle to be placed in the helmet slot
-  AllowBundlePutInHelmet: false
-  Sound:
-    Enabled: true
-    Value: UI_BUTTON_CLICK:1:1
+Voucher:
+  ## Large-Vouchers
+  large:
+    material: PAPER
+    enchant-glow: true
+    custom-model-data: 0
+  ## Medium-Vouchers
+  medium:
+    material: PAPER
+    enchant-glow: true
+    custom-model-data: 0
+  ## PlaySound when use vouchers
+  Sound: true
+  Value: UI_TOAST_CHALLENGE_COMPLETE:1:1
+  Title: true
+  ## Recognize the player
+  Set-owner: true
+  ## Support outdated-version-vouchers
+  Supported-outdated-voucher: false
 ```
 
 ---
 
-## GUI settings
-  - Set the message toggle and sound
+## Vault amount
+  - Set the large/medium vault amount
 ```
-GUI:
-  Upgrade_menu:
-    Open_message: true
-    Sound:
-      Enabled: true
-      Value: UI_BUTTON_CLICK:1:2
+Vault:
+  ## Large vault
+  Large_amount: 30
+  ## Medium vault
+  Medium_amount: 30
 ```
 
 ---
