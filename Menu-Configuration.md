@@ -1,5 +1,6 @@
 # Description
-- Main.yml is the main file for MainGUI
+- Main.yml is the main file of MainGUI
+- `vault_page_2.yml` `vault_page_3.yml` always similar Main.yml, even check_memu
 - Cannot delete and rename
 - `title` AND `size` are required
 - `vault_set` are slots with vault number 
@@ -25,16 +26,16 @@ size: 36
 
 ---
 
-# 功能性按钮设置
-  - `vault_items` 用于设置仓库不同状态的显示内容
-  - `large_locked` 用于显示大型仓库未解锁时的显示内容
-  - `large_unlocked` 用于显示大型仓库解锁时的显示内容
-  - `medium_locked` 用于显示小型仓库未解锁时的显示内容
-  - `medium_unlocked` 用于显示小型仓库解锁时的显示内容
-  - 基本的物品组成 可查看 物品组成 的详细介绍
-  - `large_vault_set` 用于设置 槽位与大型仓库对应ID的联系: 如'3:1' 即 菜单的第三个槽位 设置 大型仓库[1]
-  - `medium_vault_set` 用于设置 槽位与小型仓库对应ID的联系: 如'3:1' 即 菜单的第三个槽位 设置 小型仓库[1]
-  - 槽位设置不可冲突! 请仔细留意设置的槽位
+# Functional button settings
+  - `vault_items` set the display in different vault status
+  - `large_locked` set the display in locked large vault status
+  - `large_unlocked` set the display in unlocked large vault status
+  - `medium_locked` set the display in locked medium vault status
+  - `medium_unlocked` set the display in unlocked medium vault status
+  - About item composition, you can check ItemComposition side.
+  - `large_vault_set 'is used to set the connection between slot and the corresponding ID of a large vault, such as' 3:1', which is the third slot in the menu to set the large-vault[1]
+  - `medium_vault_set 'is used to set the connection between slot and the corresponding ID of a medium vault, such as' 3:1', which is the third slot in the menu to set the medium-vault[1]
+  - Slot settings must not conflict! Please carefully pay attention to the slot positions set.
 
 ```
 vault_items:
