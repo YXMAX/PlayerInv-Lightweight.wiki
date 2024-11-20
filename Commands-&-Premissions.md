@@ -16,10 +16,10 @@
 
 ## OP/Console commands
 ```
-/Inv Check [玩家名]                                                       || Check online/offline player vault
-/Inv Give [玩家名] [large/medium]                                         || Give player a vouchers
-/Inv Vault give [large/medium] [数字] [玩家名] [天数(可选)]                || Add a large/small vault for players [(Days) need Luckperms]
-/Inv Vault append [large/medium] [数字] [玩家名] [天数(可选)]              || Append add a number of large/small vault for players [(Days) need Luckperms]
+/Inv Check [Player]                                                       || Check online/offline player vault
+/Inv Give [Player] [large/medium]                                         || Give player a vouchers
+/Inv Vault give [large/medium] [Num] [Player] [Days(Optional)]            || Add a large/small vault for players [(Days) need Luckperms]
+/Inv Vault append [large/medium] [Num] [Player] [Days(Optional)]          || Append add a number of large/small vault for players [(Days) need Luckperms]
 /Inv Reload                                                               || Reload plugin
 ```
 
