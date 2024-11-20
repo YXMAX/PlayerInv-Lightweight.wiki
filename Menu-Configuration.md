@@ -1,11 +1,11 @@
 # Description
-Main.yml is the main file for MainGUI
-Cannot delete and rename
-`title` AND `size` are required
-`vault_set` are slots with vault number 
-`vault_items` cannot delete, only can alter the num
-`items` support customizable
-`custom-model-data` support 1.14+
+- Main.yml is the main file for MainGUI
+- Cannot delete and rename
+- `title` AND `size` are required
+- `vault_set` are slots with vault number 
+- `vault_items` cannot delete, only can alter the num
+- `items` support customizable
+- `custom-model-data` support 1.14+
 
 ---
 
