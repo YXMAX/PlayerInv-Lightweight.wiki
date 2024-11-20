@@ -61,26 +61,99 @@ Vault:
 
 ---
 
-## Upgrade menu
-  - Set the sound when upgrade failed or success
+## Keys command
+  - Set whether players can use commands:/inv keys toggle switch F key to open the MainGUI function
 ```
-Upgrade_menu:
-  Sound_enabled: true
-  Success_value: ENTITY_PLAYER_LEVELUP:1:1.1
-  Failed_value: ENTITY_SHULKER_HURT_CLOSED:1:0.9
+OpenToggle: true
 ```
 
 ---
 
-## Upgrade mode
-  - 2 Options mode: `Normal` `Static`
-  - Normal: Use the `VALUE` as the minimum value for upgrading to level 1, and increase each level by 1 point thereafter
-  - Static: Each level requires a fixed number of points to upgrade based on the fixed `VALUE`
+## Sound settings
+  - Set the sound when players open the MainGUI/Vault
 ```
-Slot_upgrade:
-  Settings:
-    Mode: Normal
-    Value: 1
+GUI:
+  Sound_value: UI_BUTTON_CLICK:1:2
+  Vault_open: ENTITY_EXPERIENCE_ORB_PICKUP:0.8:1.1
+```
+
+---
+
+## Keys F settings
+  - KeysOpen:true , Players can open the MainGUI by pressing the F key
+  - KeysOpen:false , This feature cannot be used with the command 'keys toggle' and is also disabled
+  - Need-sneaking:true , Need to Shift+F to open
+```
+KeysOpen: true
+Need-sneaking: true
+```
+
+---
+
+## Open MainGUI message
+  - Send message when opening the MainGUI
+```
+OpenGUIMessage: true
+```
+
+---
+
+## Item blacklist
+  - Adding item materials or Lores to BlackList, Can prohibit certain items from entering the vault
+```
+Inventory:
+  Blacklist:
+    - 'BARRIER'
+  Lore_blacklist:
+    - '不可放入仓库'
+```
+
+---
+
+## Auto-return settings
+  - Enabled:true, Players can control whether to automatically return to the MainGUI through /inv return toggle
+  - Enabled:false, This feature will be disabled (instructions will also be disabled)
+```
+Return-to-main:
+  Enabled: true
+```
+
+---
+
+## Death-store settings
+  - If player has permission: playerinv.death.store
+  - After the player's death, items will be stored in a large vault
+  - By default, it will detect whether the player's world has enabled the GameRule: keepInventory
+  - If ignore-keepInventory is true, if item still falls after death,
+  - These items will still be stored in the vault
+```
+Player-death-store:
+  Enabled: false
+  ignore-keepInventory: false
+```
+
+---
+
+## Luckperms-give-permissions
+  - If you need to expiry permissions, please enable this option and install LuckPerms
+```
+Luckperms-give-permissions: false
+```
+
+---
+
+## Luckperms-proxy-support
+  - Before using this option, Luckperms give permissions needs to be set to true
+  - Only applicable to multi server proxy scenarios such as BungeCord or Velocity
+  - Not applicable to single server
+  - If a single server is enabled, it will not be able to give permissions through vouchers and commands
+  - Sync server: Fill in the name of the sub server that needs to be synchronized (the sub server name defined within the BC or Velocity)
+```
+Luckperms-proxy-support: false
+Sync-server:
+- lobby
+- sc
+- zy
 ```
 
 ---
@@ -95,6 +168,7 @@ Databases:
   password: root
   database: betterbundle
   allowPublicKeyRetrieval: false
+  useSSL: false
 ```
 
 
