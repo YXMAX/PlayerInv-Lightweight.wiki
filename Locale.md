@@ -30,6 +30,30 @@ Vault:
   Large_title: 'Large vault #'
   Medium_title: 'Medium vault #'
   Share_title: 'Sharing vault'
+
+Check:
+  Player_online:
+    Large_title: "Player %player% 's large vault #"
+    Medium_title: "Player %player% 's medium vault #"
+  Player_offline:
+    Large_title: "OfflinePlayer %player% 's large vault #"
+    Medium_title: "OfflinePlayer %player% 's medium vault #"
+```
+
+---
+
+## Expiry varible settings
+  - Expiry for commands display
+  - Placeholder_expiry for PlaceHolderAPI to set the varible display
+```
+Expiry:
+  Permanent: '&aPERMANENT'
+  Temporary: '&a%day_value% Days'
+
+Placeholder_expiry:
+  Permanent: '&aPERMANENT'
+  Expiry: '&e%day_value% Day(s)'
+  Not_exist: '&cNot exist'
 ```
 
 ---
@@ -37,50 +61,49 @@ Vault:
 ## Messages
 ```
 Messages:
-  Nopermission: "&cYou do not have permission to use this command!"
-  Reload: "&aPlugin reloaded..."
-  Reload_menu: "&aLanguage changes for custom menus require to delete the original file and reload again..."
-  Nomode: "&cPlease enter the correct bundle type (Massive/Huge/Large/Medium/Tiny/Mini)"
-  Noupgrade: "&cPlease enter whether the bundle can be upgraded (true/false)"
-  Nomaxslot: "&cPlease enter the maximum bundle level (18/27/36/45/54)"
-  Unknown: "&cUnknown Command!"
-  Massive_error: "&c54 sizes bundle cannot be upgraded, please reset !"
-  Maxslot_error: "&cPlease enter a value greater than the current bundle type (Multiples of 9) !"
-  Noputbundle: "&cPut a bundle into a bundle is not allowed"
-  Noputhelmet: "&cPut a bundle into helmet slot is not allowed"
-  Player_error: "&cUnknown player..."
-  Upgrade_false: "&cThis bundle is not allow to upgrade!"
-  Upgrade_true: "&aOpening bundle upgrade selection menu.."
-  Upgrade_success: "&aSuccessfully upgraded &eBundle [%bundle_id%] &ato Level.&b%upgrade_level% "
-  Upgrade_fail: "&cYou don't have enough coin, Unable to upgrade Bundle [%bundle_id%]"
-  Get_bundle_success_third: "&aPlayer %player% get the Bundle [%bundle_id%]"
-  Info_player_empty: "&cPlease enter the player name.."
-  Info_fail: "&cCannot find the player %player% bundle information"
-  Info_title: "&eCheck &f%player% &ebundle detail:"
-  Info_detail: "&f- &eBundle[ %info_bundle_id% ]: Base_Slot:&a%info_bundle_base_slot% &eLevel:&a%info_bundle_level%  &eMax_Slot:&a%info_bundle_max_slot% &eUpgradable:&a%info_bundle_upgradable%"
-  Check_id_empty: "&cPlease enter a ID!"
-  Check_not_id: "&cInvalid ID!"
-  Check_unknown_id: "&cBundle ID:%check_id% is not exist.."
-  Check_success: "&aSuccessfully open &eBundle [%check_id%]"
-  Get_bundle_success_player: "&aYou get the Bundle [%bundle_id%]"
-  Onlyplayer: "&cThis action is only available for players..."
-  Give_error_type: "&cPlease enter the correct given type (Bundle/Coin/Point)"
-  Give_error_onlineplayer: "&cPlease enter a correct online player"
-  Give_error_player: "&cUnknown player"
-  Give_not_id: "&cInvalid ID!"
-  Give_not_num: "&cInvalid number!"
-  Give_id_not_exist: "&cThis BundleID is not exist"
-  Give_coin_success: "&aSuccessfully give &e%give_coin% &acoins to &f%player%"
-  Give_coin_player_msg: "&aYou received &e%give_coin% &acoins"
-  Give_point_success: "&aSuccessfully give &e%give_point% &apoints to &f%player%"
-  Give_point_player_msg: "&aYou received &e%give_point% &apoints"
-  Give_bundle_success: "&aSuccessfully give &eBundle [%bundle_id%] &ato &f%player%"
-  Give_bundle_player_msg: "&aYou received &eBundle [%bundle_id%]"
-  Open_upgrade_menu: "&eOpening Bundle[%bundle_id%] &6Upgrade &emenu"
-  Open_bundle: "&eOpening Bundle[%bundle_id%]"
-  Bundle_not_exist: "&cThis bundle does not exist! check the databases!"
-  Bundle_occupy: '&cBundle is being occupied!'
-  Upgrade_command_not_item: '&cMainHand item is not a bundle!'
+  Open_main_gui: '&eOpening Main GUI..'
+  Toggle_enabled: '&aKey-bind F function was enabled.'
+  Toggle_disabled: '&cKey-bind F function was disabled.'
+  Toggle_unable_command: '&cThis command is not allowed.'
+  Toggle_unable_keys: '&cThis function is not allowed.'
+  No_permission_command: '&cYou have no permission to do that.'
+  No_permission_vault: '&cYou have no permission to open vault.'
+  Vault_blacklist_items: '&cThe item has been banned from vault'
+  Voucher_full: '&cYou already have all the vault of the current type, You cant use this voucher!'
+  Voucher_give: '&eSuccessfully give player &f%player% &ea vault voucher'
+  Voucher_use_large: '&eReceived &aNO.%large_vault_number% &elarge vault'
+  Voucher_use_medium: '&eReceived &aNO.%medium_vault_number% &emedium vault'
+  Voucher_cannot_use: '&cYou cannot use this voucher'
+  Check_player_error: '&cPlease enter the right player name.'
+  Check_unknown_player: '&cUnknown player'
+  Not_console_command: '&cThis command is only in game.'
+  Console_give_voucher_player_error: '&cPlayer offline..'
+  Console_give_voucher_large_notice: '&eSuccessfully give player &f%player% &elarge vault voucher.'
+  Console_give_voucher_medium_notice: '&eSuccessfully give player &f%player% &emedium vault voucher.'
+  Console_give_voucher_large: '&eReceived a large vault voucher.'
+  Console_give_voucher_medium: '&eReceived a medium vault voucher.'
+  Command_reload: '&ePlugin reloaded...'
+  Unknown_number: '&cUnknown value...'
+  Vault_command_give_large_success: '&eSuccessfully given player %player% Large Vault %vault_num%'
+  Vault_command_give_medium_success: '&eSuccessfully given player %player% Medium Vault %vault_num%'
+  Vault_command_give_already_has: '&cThe player already owns the vault!'
+  Vault_command_append_large_success: '&eSuccessfully added &f%player% &ewith &a%vault_mount% &elarge vaults under the existing &a%before_append% &elarge vault.'
+  Vault_command_append_medium_success: '&eSuccessfully added &f%player% &ewith &a%vault_mount% &emedium vaults under the existing &a%before_append% &emedium vault.'
+  Vault_player_give_large_notice: '&eYou have received Large Vault &a%vault_num%'
+  Vault_player_give_medium_notice: '&eYou have received Medium Vault  &a%vault_num%'
+  Vault_player_append_large_notice: '&eYou have received Large Vaults  &a%vault_num_start% &e- &a%vault_num_end%.'
+  Vault_player_append_medium_notice: '&eYou have received Medium Vaults &a%vault_num_start% &e- &a%vault_num_end%.'
+  Player_death_store_notice: '&eYour item has been stored in the Large Vault [&a%vault_num%&e].'
+  Return_to_main_config_disabled: '&cThe return to main menu function is not enabled'
+  Return_to_main_enabled: '&eReturn-to-main &aEnabled'
+  Return_to_main_disabled: '&eReturn-to-main &cDisabled'
+  Vault_already_open: '&cYou have already opened the vault!'
+  Open-vault_player_error: '&cUnknown player'
+  Open-vault_type_error: '&cUnknown vault type [large/medium]'
+  Open-vault_num_error: '&cUnknown number'
+  Open-vault_large_success: '&aOpening Large Vault[%vault_num%] for %player%'
+  Open-vault_medium_success: '&aOpening Medium Vault[%vault_num%] for %player%'
+
 ```
 
 
