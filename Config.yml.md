@@ -1,6 +1,6 @@
 ## Prefix
 ```
-Prefix: '&f[&eBetterBundle&f] '
+Prefix: '&f[&ePlayerInv&f] '
 ```
 
 ---
