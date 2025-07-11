@@ -1,4 +1,4 @@
-# PlayerInv Classic
+# PlayerInv
 
 ---
 
@@ -12,7 +12,7 @@
 
 - Vault Storage
 
-  - The bundle content is encrypted using Base64 encoding
+  - The vault content is encrypted using Base64 encoding
 
 - Customizable GUI
 
@@ -25,5 +25,5 @@
 
 - MySQL support
 
-  - Support cross server synchronization of warehouse data and player points
+  - Support cross server synchronization of vault data and player points
 
