@@ -53,11 +53,10 @@ vault_items:
     // %vault_num% is using for display vault number
     display-name: '&6Large vault [ &a%vault_num% &6]'
     lore:
-      - '&e- &f可存储不同的物品和武器'
-      - '&e- &f仓库大小: &a54 &f格'
+      - '&e- &fItems and weapons can be stored'
+      - '&e- &fVault sizes: &a54'
       - ''
-      - '&e- &c未解锁'
-    custom-model-data: '0'
+      - '&e- &cLocked'
 
   large_unlocked:
     material: WHITE_SHULKER_BOX
@@ -65,10 +64,11 @@ vault_items:
     enchant-glow: false
     display-name: '&6Large vault [ &a%vault_num% &6]'
     lore:
-      - '&e- &f可存储不同的物品和武器'
-      - '&e- &f仓库大小: &a54 &f格'
+      - '&e- &fItems and weapons can be stored'
+      - '&e- &fEmpty slots: &a%remain_slot%&d/&b54'
       - ''
-      - '&e- &a点击打开'
+      - '&e- &6Left-Click &8Open-vault'
+      - '&e- &dShift+Right-Click &8Alter-attribute'
 
   medium_locked:
     material: ENDER_CHEST
@@ -76,10 +76,10 @@ vault_items:
     enchant-glow: false
     display-name: '&dMedium vault [ &a%vault_num% &6]'
     lore:
-      - '&e- &f可存储不同的物品和武器'
-      - '&e- &f仓库大小: &a27 &f格'
+      - '&e- &fItems and weapons can be stored'
+      - '&e- &fVault sizes: &a27'
       - ''
-      - '&e- &c未解锁'
+      - '&e- &cLocked'
 
   medium_unlocked:
     material: CHEST
@@ -87,10 +87,11 @@ vault_items:
     enchant-glow: false
     display-name: '&dMedium vault [ &a%vault_num% &d]'
     lore:
-      - '&e- &f可存储不同的物品和武器'
-      - '&e- &f仓库大小: &a27 &f格'
+      - '&e- &fItems and weapons can be stored'
+      - '&e- &fEmpty slots: &a%remain_slot%&d/&b27'
       - ''
-      - '&e- &a点击打开'
+      - '&e- &6Left-Click &8Open-vault'
+      - '&e- &dShift+Right-Click &8Alter-attribute'
   large_vault_set: ##slot : vault_num
     - '3:1'
     - '4:2'
@@ -157,7 +158,7 @@ lore:
   - Only work for PLAYER_HEAD (1.13+) || SKULL_ITEM (1.12)
   - 1.12 need to set item-subid:3
 ```
-head-textures: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7In...'
+head-texture: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7In...'
 ```
 
 
@@ -185,66 +186,74 @@ open-menu: vault_page_2
 ```
 ######################################################
 ###
-### 作为打开的首菜单Main 该菜单文件不可删除 且文件名不可修改 删除后重载将会报错
-### vault_items为重要的显示仓库的行列 vault_set为重要的槽位与仓库的联系
-### vault_items下的信息都无法删除 只能作以此基础上的修改
-### 如更改材质 数量 lore 显示名称都可自定义
-### items下可自由进行自定义 执行指令功能仅PREMIUM 仅作为装饰以及开关其他菜单用
-### 菜单title和size缺一不可
-### 可自由添加新的菜单文件 如需要打开请在items下的物品添加open-menu选项
-### custom-model-data 仅支持1.14版本以上
-### 如服务端为1.12 且要使用彩色玻璃或彩色地毯以及其他带副ID的物品
-### 添加item-subid: [num] 以使用该功能
+### As the Main menu of plugin, this menu cannot delete and alter the file name
+### vault_items is the important vault display, vault_set is the important vault set with slots
+### vault_items's information cannot delete, it will send error
+### you can change material, amount, lore or display-name even custom-model-data
+### items's column can customize any items but cannot add command currently
+### menu_title and size are must exist!
+### you can add some new menu file in vault_menu folder, if you need open that menu
+### just add open-menu: (file-name) with a item to open new menu.
 ###
-### 如服务端为1.12 且需要使用自定义头颅
-### 请将material设置为 SKULL_ITEM
-### 并添加item-subid: 3 以确保使用的为史蒂夫头颅
-### 再添加head-textures
+### menu has two language: Chinese-Simplified and English
+### if you just reload, it cannot change menu language.
+### if you need another language file, please change the plugin config
+### and delete two menu folder(vault_menu and check_menu) to summon new menu file.
+### custom-model-data only support upper version 1.14
+### if you need item-id lower 1.13 version, add item-subid: [num] to items
+###
+### If the server is 1.12 and a custom head needs to be used
+### Please set material to SKULL_ITEM
+### And add [item-subid: 3] to ensure the use of Steve's head
+### And add head-textures: Base64Code..
 ######################################################
-menu_title: '仓库主界面'
+menu_title: 'Vault main GUI'
 size: 36
 vault_items:
   large_locked:
     material: BLACK_SHULKER_BOX
     amount: 1
     enchant-glow: false
-    display-name: '&6大型个人仓库 [ &a%vault_num% &6]'
+    display-name: '&6Large Vault [ &a%vault_num% &6]'
     lore:
-      - '&e- &f可存储不同的物品和武器'
-      - '&e- &f仓库大小: &a54 &f格'
+      - '&e- &fItems and weapons can be stored'
+      - '&e- &fVault sizes: &a54'
       - ''
-      - '&e- &c未解锁'
+      - '&e- &cLocked'
+    custom-model-data: '0'
   large_unlocked:
     material: WHITE_SHULKER_BOX
     amount: 1
     enchant-glow: false
-    display-name: '&6大型个人仓库 [ &a%vault_num% &6]'
+    display-name: '&6Large Vault [ &a%vault_num% &6]'
     lore:
-      - '&e- &f可存储不同的物品和武器'
-      - '&e- &f仓库大小: &a54 &f格'
+      - '&e- &fItems and weapons can be stored'
+      - '&e- &fEmpty slots: &a%remain_slot%&d/&b54'
       - ''
-      - '&e- &a点击打开'
+      - '&e- &6Left-Click &8Open-vault'
+      - '&e- &dShift+Right-Click &8Alter-attribute'
   medium_locked:
     material: ENDER_CHEST
     amount: 1
     enchant-glow: false
-    display-name: '&d中型个人仓库 [ &a%vault_num% &6]'
+    display-name: '&dMedium Vault [ &a%vault_num% &d]'
     lore:
-      - '&e- &f可存储不同的物品和武器'
-      - '&e- &f仓库大小: &a27 &f格'
+      - '&e- &fItems and weapons can be stored'
+      - '&e- &fVault sizes: &a27'
       - ''
-      - '&e- &c未解锁'
+      - '&e- &cLocked'
   medium_unlocked:
     material: CHEST
     amount: 1
     enchant-glow: false
-    display-name: '&d中型个人仓库 [ &a%vault_num% &d]'
+    display-name: '&dMedium Vault [ &a%vault_num% &d]'
     lore:
-      - '&e- &f可存储不同的物品和武器'
-      - '&e- &f仓库大小: &a27 &f格'
+      - '&e- &fItems and weapons can be stored'
+      - '&e- &fEmpty slots: &a%remain_slot%&d/&b27'
       - ''
-      - '&e- &a点击打开'
-  large_vault_set: ##槽位 : 相应仓库 必须含有' '号覆盖 否则将会不生效
+      - '&e- &6Left-Click &8Open-vault'
+      - '&e- &dShift+Right-Click &8Alter-attribute'
+  large_vault_set: #Slot : Vault_number ,must have ' ' to warp, if not, it will not enable
     - '3:1'
     - '4:2'
     - '5:3'
@@ -255,7 +264,7 @@ vault_items:
     - '14:8'
     - '15:9'
     - '16:10'
-  medium_vault_set: ##槽位 : 相应仓库 必须含有' '号覆盖 否则将会不生效
+  medium_vault_set: #Slot : Vault_number must have ' ' to warp, if not, it will not enable
     - '21:1'
     - '22:2'
     - '23:3'
@@ -272,11 +281,12 @@ items:
     amount: 1
     enchant-glow: false
     slot: 1
-    display-name: '&d仓库集合'
+    display-name: '&dItem Search'
     custom-model-data: '0'
     open-summarize: true
     lore:
-      - '&e- &a点击打开'
+      - '&e- &fThe plugin will track the items in your vaults'
+      - '&e- &fYou can type a tag to search everything you want'
   glass_2:
     material: WHITE_STAINED_GLASS_PANE
     amount: 1
@@ -294,19 +304,19 @@ items:
     amount: 1
     enchant-glow: false
     slot: 28
-    display-name: '&c关闭菜单'
+    display-name: '&cClose menu'
     close-menu: true
   glass_5:
     material: ORANGE_STAINED_GLASS_PANE
     amount: 1
     enchant-glow: false
     slot: 9
-    display-name: '&e共享仓库'
+    display-name: '&eShared vault'
     open-share: true
     custom-model-data: '0'
     lore:
-      - '&e- &f使用其他玩家所分享的仓库'
-      - '&e- &f您也可以自己创建用于共享的仓库'
+      - '&e- &fUse shared vault by other players'
+      - '&e- &fExchange items in shared vault between your friends!'
   glass_6:
     material: WHITE_STAINED_GLASS_PANE
     amount: 1
@@ -324,6 +334,6 @@ items:
     amount: 1
     enchant-glow: false
     slot: 36
-    display-name: '&a下一页'
+    display-name: '&aNext page'
     open-menu: vault_page_2
 ```
