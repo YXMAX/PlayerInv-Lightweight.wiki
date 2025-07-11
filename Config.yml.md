@@ -24,27 +24,55 @@ Debug-mode: false
 
 ---
 
+# Check Update
+  - Check plugin has new update
+  - Source from SpigotMC
+
+```
+check-update: true
+```
+
+---
+
+# MythicMobs Loot-Compatible [PREMIUM]
+  - Set the MM's mob Drops send to the vault
+
+```
+# MythicMobs-Drops
+Mythicmobs_loot:
+  # Permission is required to send to the vault (If true, loot will drop at the mob location when player doesn't have permission)
+  Need_permission: true
+  # The item continue to drop when the MM's mob is killed by other mobs
+  Always_drop: true
+  # Use ActionBar to show the notice
+  Action_bar: true
+```
+
+---
+
 ## Voucher settings
 ```
 Voucher:
-  ## Large-Vouchers
+  Enabled: true
+  # Lage-Voucher
   large:
     material: PAPER
+    # Item is enchant-glowing
     enchant-glow: true
     custom-model-data: 0
-  ## Medium-Vouchers
+  # Medium-Voucher
   medium:
     material: PAPER
+    # Item is enchant-glowing
     enchant-glow: true
     custom-model-data: 0
-  ## PlaySound when use vouchers
-  Sound: true
-  Value: UI_TOAST_CHALLENGE_COMPLETE:1:1
+  # Voucher as dropped-item to drop at the player location
+  Natural_drop: false
+  # Show title when use voucher
   Title: true
-  ## Recognize the player
+  # Voucher recognition player
   Set-owner: true
-  ## Support outdated-version-vouchers
-  Supported-outdated-voucher: false
+  Support-outdated-vouchers: false
 ```
 
 ---
