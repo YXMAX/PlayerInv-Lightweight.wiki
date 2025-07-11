@@ -27,3 +27,16 @@
 
   - Support cross server synchronization of vault data and player points
 
+- Item-search [PREMIUM]
+
+  - Support search items in all vaults with typing tag by player
+  - Support using command to search
+
+- Sort inventory [PREMIUM]
+ 
+  - Use (Shift + Right-Click) and click empty slot to sort the vault
+
+- Shared Vault [PREMIUM]
+  
+  - Create a vault and let player join the vault to share items
+  - Support manage all vault-member which row can use by owner 
