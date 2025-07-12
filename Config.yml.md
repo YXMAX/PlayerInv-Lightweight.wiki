@@ -24,7 +24,7 @@ Debug-mode: false
 
 ---
 
-# Check Update
+## Check Update
   - Check plugin has new update
   - Source from SpigotMC
 
