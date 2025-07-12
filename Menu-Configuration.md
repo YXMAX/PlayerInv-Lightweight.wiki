@@ -167,6 +167,16 @@ head-texture: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7In...'
 enchant-glow: true
 ```
 
+### Run command
+  - Add `command: ` to run command
+  - Only can run a command
+  - Prefix: `[console]`, `[op]`, `[player]`
+  - Default prefix is run by player
+  - `%player%` replace to `Player-Name`
+  - PlaceholderAPI supported
+```
+command: [console] give %player% stone 1
+```
 
 ### Close menu
 ```
@@ -178,6 +188,18 @@ close-menu: true
   - need to fill the menu file name （not include .yml）
 ```
 open-menu: vault_page_2
+```
+
+### Open share-main-menu [PREMIUM]
+  - When true，can click the specific item to open menu
+```
+open-share: true
+```
+
+### Open search-main-menu [PREMIUM]
+  - When true，can click the specific item to open menu
+```
+open-search: true
 ```
 
 ---
