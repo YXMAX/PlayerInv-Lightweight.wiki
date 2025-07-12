@@ -119,7 +119,7 @@ vault_items:
 
 ---
 
-# Custom item composition
+# Custom item-component
   - Customizable item is in `items` section
 
 
