@@ -1,5 +1,5 @@
 # Description
-- this file is the share-vault set member menu
+- this file is the search result nav_bar menu file
 - Cannot delete and rename
 - `title` AND `size` are required
 - `items` support customizable
