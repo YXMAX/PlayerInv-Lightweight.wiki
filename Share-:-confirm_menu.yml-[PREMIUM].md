@@ -1,5 +1,5 @@
 # Description
-- this file is the share-vault set member menu
+- this file is the confirm operation menu
 - Cannot delete and rename
 - `remove_vault_menu_title`, `kick_member_menu_title`, `create_vault_menu_title` are required
 - `size` is required
