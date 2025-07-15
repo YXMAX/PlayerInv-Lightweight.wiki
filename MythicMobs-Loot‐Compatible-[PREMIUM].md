@@ -1,6 +1,6 @@
 # Description
 - This function used to `MythicMobs` mob `Drops` setting
-- The item-libraries compatible with this plugin can directly send items from this library to the vault
+- The item-libraries compatible with this plugin can directly send items from setting library to the vault
 - If vault is full, it will natural drop at the mob location
 - Prefix: `playerinv-` OR `inv-`
 - If `Config.yml` inside `Mythicmobs_loot.Need_permission` is `true`, Players need permission to send to the vault. (No permission will drop)
