@@ -4,7 +4,7 @@ It lets players carry various items and weapons on the go.
 
 ---
 
-### Prerequisites
+### Dependencies
 - Java 8 or higher
 - Vault [required]
 - LuckPerms (optional)
