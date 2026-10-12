@@ -24,32 +24,6 @@ Debug-mode: false
 
 ---
 
-## Check Update
-  - Check plugin has new update
-  - Source from SpigotMC
-
-```
-check-update: true
-```
-
----
-
-## MythicMobs Loot-Compatible [PREMIUM]
-  - Set the MM's mob Drops send to the vault
-
-```
-# MythicMobs-Drops
-Mythicmobs_loot:
-  # Permission is required to send to the vault (If true, loot will drop at the mob location when player doesn't have permission)
-  Need_permission: true
-  # The item continue to drop when the MM's mob is killed by other mobs
-  Always_drop: true
-  # Use ActionBar to show the notice
-  Action_bar: true
-```
-
----
-
 ## Voucher settings
 ```
 Voucher:
@@ -117,9 +91,6 @@ Sound:
   Auto_pickup:
     Enabled: true
     Value: 'ENTITY_EXPERIENCE_ORB_PICKUP:1:1-2'
-  Loot_send:
-    Enabled: true
-    Value: 'ENTITY_PLAYER_LEVELUP:1:1-2'
   Voucher_use:
     Enabled: true
     Value: 'UI_TOAST_CHALLENGE_COMPLETE:1:1'
@@ -131,62 +102,10 @@ Sound:
 ---
 
 ## Function toggle
-  - Set (share-vault item-search sort-inventory)[PREMIUM] enderchest-open function toggle
-  - Add in v3.2.35
 ```
 Function:
-  Shared_vault: true
-  Sort_inventory: true
   ## Right-click the enderchest to open main-menu (Permission: playerinv.enderchest.open)
   Enderchest_open: true
-  ## MythicMobs Loot-Compatible (Need restart)
-  Mythicmobs_loot: true
-  Item_search: true
-```
-
----
-
-## Share-vault settings [PREMIUM]
-  - Set limit of the share-vault
-  - `max_create_vault` -> the number of vaults that players can created
-  - `max_owned_vault` -> limit the number of vaults that players can hold (including vault created by players)
-  - `max_member` -> cannot be 0, this value not include owner. （The number of members that the vault can invite）
-  - `need_points` -> is need points to create vault
-  - Permission `playerinv.share.vault.max.[Num]` -> Used to set the maximum number of vaults that someone players can created
-  - Permission `playerinv.share.vault.owned.max.[Num]` -> Used to set the maximum number of vaults that someone players can owned
-  - Permission `playerinv.share.vault.member.max.[Num]` -> Used to set the maximum number of member that player vault can contained
-```
-Sharing_vault:
-  Default:
-    ## Default amount of vaults owned
-    ## If you do not want players to have vault without permission, please fill in 0
-    ## The recommended value for permission:`playerinv.share.vault.owned.max.[Num]` should not exceed 20
-    max_owned_vault: 3
-    ## Default amount of vaults created
-    ## If you do not want players to have vault without permission, please fill in 0
-    ## The recommended value for permission:`playerinv.share.vault.max.[Num]` should not exceed 20
-    max_create_vault: 1
-    ## Default amount of member that vault can contained
-    ## The value cannot be 0, it not include the vault-owner
-    max_member: 3
-    need_points: true
-    ## Item-blacklist
-    blacklist:
-    - BARRIER
-    ## Lore-blacklist
-    lore_blacklist:
-      - 'Rarity'
-```
-
----
-
-## Share-vault inviation [PREMIUM]
-  - Inviation time limit
-
-```
-Invite:
-  ## In minutes
-  time_limit: 5
 ```
 
 ---
@@ -234,16 +153,6 @@ Send-vault:
       - 'broadcast &aCongratulations to player &f%target% &aget a large-vault %vault_num%'
     Medium-vault:
       - 'broadcast &aCongratulations to player &f%target% &aget a medium-vault %vault_num%'
-```
-
----
-
-## Auto-return settings
-  - Enabled:true, Players can control whether to automatically return to the MainGUI through /inv return toggle
-  - Enabled:false, This feature will be disabled (instructions will also be disabled)
-```
-Return-to-main:
-  Enabled: true
 ```
 
 ---
