@@ -167,15 +167,28 @@ head-texture: 'eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7In...'
 enchant-glow: true
 ```
 
-### Run command
-  - Add `command: ` to run command
-  - Only can run a command
-  - Prefix: `[console]`, `[op]`, `[player]`
-  - Default prefix is run by player
-  - `%player%` replace to `Player-Name`
-  - PlaceholderAPI supported
+### Execute Commands
+  - Prefix `[console]` to run as console, `[op]` as OP, `[player]` as player
+  - No prefix defaults to player
+  - `%player%` is replaced with the player name; PAPI variables are supported
 ```
-command: [console] give %player% stone 1
+#Left-click command
+command: '[console] give %player% stone 1'
+left-click-commands: '[console] give %player% stone 1'
+
+#Right-click command
+right-click-commands: '[console] give %player% stone 1'
+
+#Shift+Left-click command
+shift-left-click-commands: '[console] give %player% stone 1'
+
+#Shift+Right-click command
+shift-right-click-commands: '[console] give %player% stone 1'
+
+#Multiple commands supported
+left-click-commands:
+  - '[console] give %player% stone 1'
+  - '[console] give %player% diamond_sword 1'
 ```
 
 ### Close menu
@@ -188,18 +201,6 @@ close-menu: true
   - need to fill the menu file name （not include .yml）
 ```
 open-menu: vault_page_2
-```
-
-### Open share-main-menu [PREMIUM]
-  - When true，can click the specific item to open menu
-```
-open-share: true
-```
-
-### Open search-main-menu [PREMIUM]
-  - When true，can click the specific item to open menu
-```
-open-search: true
 ```
 
 ---
